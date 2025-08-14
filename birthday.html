@@ -1,0 +1,385 @@
+[1:17 PM, 8/14/2025] Sunny: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at top left, #ffe0f0, #fff5fa, #ffe6f2);
+    overflow: hidden;
+    position: relative;
+  }
+  #giftBox {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #ff4d88, #ff1f6f);
+    border-radius: 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    cursor: pointer;
+    tra…
+[2:00 PM, 8/14/2025] Sunny: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Birthday Countdown</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at top left, #ffe0f0, #fff5fa, #ffe6f2);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating Hearts */
+  .heart {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: floatUp 6s linear forwards;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Gift Box */
+  #giftBox {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #ff4d88, #ff1f6f);
+    border-radius: 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    font-size: 2.5rem;
+    color: white;
+    z-index: 10;
+  }
+  #giftBox:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+  }
+  #giftBox::before, #giftBox::after {
+    content: "";
+    position: absolute;
+    background: #ff0055;
+  }
+  #giftBox::before { width: 15%; height: 100%; left: 42%; top: 0; border-radius: 8px; }
+  #giftBox::after { width: 100%; height: 15%; top: 42%; left: 0; border-radius: 8px; }
+
+  /* Gift Label */
+  #giftLabel {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff4d88, #ff0055);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    pointer-events: none;
+    z-index: 15;
+    text-align: center;
+  }
+  #giftBox:hover #giftLabel {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  /* Cards */
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    width: min(90vw, 420px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    border-radius: 40px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 20;
+  }
+  .card.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .pink-text { color: #ff3399; }
+  .purple-text { color: #8000ff; }
+  .gradient-text {
+    background: linear-gradient(45deg, #ff3399, #8000ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Buttons */
+  .fancy-next {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #ff4d88, #ff0055);
+    color: #fff;
+    padding: 12px 22px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    box-shadow: 0 6px 15px rgba(255, 0, 85, 0.4);
+    transition: transform 0.3s ease;
+  }
+  .fancy-next:hover { transform: scale(1.07); }
+
+  /* Countdown Boxes */
+  .countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+  }
+  .time-box {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 12px 10px;
+    border-radius: 20px;
+    text-align: center;
+    width: 60px;
+    color: #ff3399;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  }
+  .time-box span.label {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    color: #8000ff;
+  }
+  .time-box span.emoji {
+    display: block;
+    font-size: 1.2rem;
+    margin-top: 3px;
+  }
+
+  /* Inner Card Gift */
+  #innerCardBox {
+    width: 90px;
+    height: 90px;
+    margin: 18px auto;
+    background: linear-gradient(135deg, #ffccff, #ff99cc);
+    border-radius: 25px;
+    animation: pendulum 1.4s ease-in-out infinite alternate;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    position: relative;
+  }
+  #sparkle {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 1.2rem;
+    animation: sparkleAnim 1s infinite alternate;
+  }
+  @keyframes sparkleAnim {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 1; }
+  }
+  @keyframes pendulum {
+    0% { transform: rotate(-8deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.05); }
+    100% { transform: rotate(-8deg) scale(1); }
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--c);
+    top: -10px;
+    animation: fall 3s linear forwards;
+    z-index: 999;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div id="giftBox">
+  <div id="giftLabel">For You</div>
+  🎁
+</div>
+
+<div class="card" id="card1">
+  <h2 class="pink-text">Your special day is</h2>
+  <h2 class="purple-text">almost here 💞</h2>
+  <div class="countdown-container">
+    <div class="time-box" id="daysBox">
+      <div class="time" id="days">00</div>
+      <span class="label">Days</span>
+      <span class="emoji">🎂</span>
+    </div>
+    <div class="time-box" id="hoursBox">
+      <div class="time" id="hours">00</div>
+      <span class="label">Hours</span>
+      <span class="emoji">⏰</span>
+    </div>
+    <div class="time-box" id="minutesBox">
+      <div class="time" id="minutes">00</div>
+      <span class="label">Minutes</span>
+      <span class="emoji">🎉</span>
+    </div>
+    <div class="time-box" id="secondsBox">
+      <div class="time" id="seconds">00</div>
+      <span class="label">Seconds</span>
+      <span class="emoji">💖</span>
+    </div>
+  </div>
+  <p class="gradient-text">Just a little more... A small gift for my favorite person</p>
+  <button class="fancy-next" id="forYouBtn">For You ➜</button>
+</div>
+
+<div class="card" id="card2">
+  <h2 class="pink-text">Happy Birthday</h2>
+  <h2 class="purple-text">My Cutie Pie 🎂✨💞</h2>
+  <p class="gradient-text">Tap to open your card</p>
+  <div id="innerCardBox">
+    🎁
+    <div id="sparkle">✨</div>
+  </div>
+  <p class="gradient-text">
+    May every wish you make today come true.<br>
+    You deserve the world, and I'll always be here to remind you of that.<br>
+    Let's always stay like this... together, forever 🫶
+  </p>
+</div>
+
+<div class="card" id="card3">
+  <p class="pink-text">Just wanted to remind you — you’re my favorite person.</p>
+  <p class="purple-text">My days are brighter, smiles are wider, and life is sweeter because of you.</p>
+  <p class="gradient-text">
+    I hope your birthday is full of love, magic, and everything that makes you smile ❣️
+  </p>
+</div>
+
+<script>
+const giftBox = document.getElementById('giftBox');
+const card1 = document.getElementById('card1');
+const card2 = document.getElementById('card2');
+const card3 = document.getElementById('card3');
+const forYouBtn = document.getElementById('forYouBtn');
+const innerCardBox = document.getElementById('innerCardBox');
+
+// Countdown elements
+const daysEl = document.getElementById('days');
+const hoursEl = document.getElementById('hours');
+const minutesEl = document.getElementById('minutes');
+const secondsEl = document.getElementById('seconds');
+
+// Birthday target
+const birthday = new Date(2025,7,15,0,0,0);
+
+giftBox.addEventListener('click', () => {
+  giftBox.style.transform = 'scale(1.2) rotate(10deg)';
+  setTimeout(() => {
+    giftBox.style.display = 'none';
+    card1.classList.add('show');
+    startCountdown();
+  }, 300);
+});
+
+function startCountdown() {
+  const interval = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = birthday.getTime() - now;
+    if(distance <= 0){
+      daysEl.textContent = hoursEl.textContent = minutesEl.textContent = secondsEl.textContent = "00";
+      clearInterval(interval);
+      return;
+    }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    daysEl.textContent = String(days).padStart(2, '0');
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+  }, 1000);
+}
+
+// Show second card
+forYouBtn.addEventListener('click', () => {
+  card1.classList.remove('show');
+  card2.classList.add('show');
+});
+
+// Show third card
+innerCardBox.addEventListener('click', () => {
+  card2.classList.remove('show');
+  card3.classList.add('show');
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '💖';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+  heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// Optional confetti on last card
+function createConfetti() {
+  const confetti = document.createElement('div');
+  confetti.className = 'confetti-piece';
+  confetti.style.left = Math.random() * window.innerWidth + 'px';
+  confetti.style.setProperty('--c', hsl(${Math.random() * 360}, 70%, 60%));
+  confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+  document.body.appendChild(confetti);
+  setTimeout(() => confetti.remove(), 5000);
+}
+setInterval(() => {
+  if(card3.classList.contains('show')) createConfetti();
+}, 300);
+</script>
+
+</body>
+</html>
